@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, maximum-scale=1.0">
+<link rel="stylesheet" href="runner.css">
+<title>Endless Runner</title>
+
+</head>
+<body>
+<div id="gameContainer">
+  <canvas id="gameCanvas"></canvas>
+
+  <!-- HUD -->
+  <div id="hud" class="hidden">
+    <div class="hud-box">
+      <span class="hud-icon">⭐</span>
+      <div>
+        <div class="hud-label">Score</div>
+        <div class="hud-value" id="scoreDisplay">0</div>
+      </div>
+    </div>
+    <div class="hud-box">
+      <span class="hud-icon">🪙</span>
+      <div>
+        <div class="hud-label">Coins</div>
+        <div class="hud-value" id="coinCount">0</div>
+      </div>
+    </div>
+    <div class="hud-box">
+      <span class="hud-label">Best</span>
+      <div class="hud-value" id="highScoreDisplay">0</div>
+    </div>
+    <div id="pauseBtn">
+      <svg viewBox="0 0 24 24"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>
+    </div>
+  </div>
+
+  <div id="touchHint" class="hidden">Tap to jump · Tap twice for double jump</div>
+
+  <!-- Start Screen -->
+  <div id="startScreen" class="overlay">
+    <div class="overlay-card">
+      <div class="game-title">ENDLESS RUNNER</div>
+      <div class="game-subtitle">Run · Jump · Collect</div>
+      <button class="btn btn-primary" id="startBtn">▶ Play</button>
+      <div class="controls-hint">
+        <div class="control-row">
+          <span class="key-badge">Space</span><span class="key-badge">↑</span>
+          <span>or Tap screen to Jump</span>
+        </div>
+        <div class="control-row">
+          <span class="key-badge">Esc</span><span class="key-badge">P</span>
+          <span>or ⏸ button to Pause</span>
+        </div>
+      </div>
+      <div class="leaderboard" id="startLeaderboard">
+        <div class="leaderboard-title">🏆 Top Scores</div>
+        <ul class="leaderboard-list" id="startLeaderboardList"></ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- Pause Screen -->
+  <div id="pauseScreen" class="overlay hidden">
+    <div class="overlay-card">
+      <div class="game-title" style="font-size:28px;">PAUSED</div>
+      <div class="game-subtitle">Take a breather</div>
+      <button class="btn btn-primary" id="resumeBtn">▶ Resume</button>
+      <button class="btn btn-secondary" id="restartFromPauseBtn">↻ Restart</button>
+      <button class="btn btn-secondary" id="quitBtn">⌂ Main Menu</button>
+    </div>
+  </div>
+
+  <!-- Game Over Screen -->
+  <div id="gameOverScreen" class="overlay hidden">
+    <div class="overlay-card">
+      <div class="game-over-title">GAME OVER</div>
+      <div class="score-display">
+        <div class="score-tile">
+          <div class="score-tile-label">Score</div>
+          <div class="score-tile-value" id="finalScore">0</div>
+        </div>
+        <div class="score-tile">
+          <div class="score-tile-label">Best</div>
+          <div class="score-tile-value" id="finalBest">0</div>
+        </div>
+      </div>
+      <div id="newRecordWrap" class="hidden" style="margin-bottom:16px;">
+        <span class="new-record-badge">✨ New Record!</span>
+      </div>
+      <input type="text" class="name-input" id="nameInput" placeholder="Enter your name" maxlength="16" value="">
+      <button class="btn btn-primary" id="saveScoreBtn">💾 Save Score</button>
+      <button class="btn btn-secondary" id="playAgainBtn">↻ Play Again</button>
+      <button class="btn btn-secondary" id="mainMenuBtn">⌂ Main Menu</button>
+      <div class="leaderboard" id="gameOverLeaderboard">
+        <div class="leaderboard-title">🏆 Leaderboard</div>
+        <ul class="leaderboard-list" id="gameOverLeaderboardList"></ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+</body>
+<script src="runner.js"></script>
+</html>
